@@ -1,0 +1,197 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+
+\title[Scale-free percolation at small intensity]{The percolation probability of scale-free percolation at small intensity}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+We determine the order of the percolation probability $\theta(\lambda)$ of scale-free percolation on $\Z^d$ as the intensity $\lambda$ tends to zero, in the regime where the critical intensity is zero. With i.i.d.\ weights whose tail is regularly varying of index $-b$, edge probabilities $1-\exp(-\lambda W_xW_y/|x-y|^\alpha)$, $\alpha>d$ and $s=d/\alpha$, we prove that $\theta(\lambda)$ is of order $\lambda^s\E[W^s\1\{W>T\}]$, where $T=T(\lambda)$ solves $\lambda^sT^{2s}\Pb(W>T)\to1$, whenever $s\le b<2s$ and $\E W^s<\infty$. For a pure Pareto tail with $1<\gamma=b/s<2$ this gives $\theta(\lambda)$ of order $\lambda^{s/(2-\gamma)}$. We also show that, if $\E W^s<\infty$, $\theta$ is right-continuous on $[0,\infty)$ and continuous above the critical intensity. These results bear on the open problem of Heydenreich and van der Hofstad on the critical behaviour of scale-free percolation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Scale-free percolation was introduced by Deijfen, van der Hofstad and Hooghiemstra~\cite{DvdHH13}. Each vertex $x\in\Z^d$ carries an independent weight $W_x\ge0$ with law $F$, almost surely finite, and, given the weights, distinct vertices $x,y$ are joined independently with probability
+\[
+ 1-\exp\big(-\lambda W_xW_y/|x-y|^\alpha\big),\qquad\alpha>d,\ \lambda>0 ,
+\]
+where $|\cdot|$ is the Euclidean norm (any norm gives the same results, with other constants).
+Write $s=d/\alpha\in(0,1)$, $\bar F(t)=\Pb(W>t)$, and let $\theta(\lambda)$ be the annealed probability that the origin lies in an infinite cluster. When $\bar F$ is regularly varying with index $-b$, the degrees have a power-law tail with index $\gamma=b/s$ \cite[Theorem~2.2]{DvdHH13} (stated there for $\gamma>1$). Deijfen, van der Hofstad and Hooghiemstra proved that $\lambda_c=0$ for $\gamma<2$ and $\lambda_c>0$ for $\gamma>2$~\cite[Theorems~4.4 and~4.2]{DvdHH13} (in their notation $b=\tau-1$ and $\gamma=\alpha(\tau-1)/d$). At the boundary $\gamma=2$, positivity of the threshold for a pure Pareto tail is known for a continuum version~\cite[Remark~(vi) after Theorem~1.1]{GLM21} and for the one-dimensional continuum model with $\alpha>2$~\cite[Corollary~1.5]{GLMo25}; the lattice model at $\gamma=2$ is not covered by these results. Heydenreich and van der Hofstad asked for the critical behaviour of scale-free percolation, including continuity of $\theta$ and its critical exponents~\cite[Open Problem~16.8]{HvdH17}. We identify the exponent of $\theta$ at $\lambda_c=0$ for $1\le\gamma<2$ (with $\E W^s<\infty$ when $\gamma=1$). Proposition~\ref{prop:continuity} records the standard continuity facts; continuity at a positive $\lambda_c$, as for $\gamma>2$, is not addressed here.
+
+\begin{theorem}\label{thm:main}
+Suppose $\bar F$ is regularly varying with index $-b$, where
+\[
+ s\le b<2s\qquad\text{and}\qquad\E W^s<\infty,
+\]
+and let $T=T(\lambda)\to\infty$ satisfy $\lambda^sT^{2s}\bar F(T)\to1$ as $\lambda\downarrow0$. Then, with constants depending on the model,
+\[
+ \theta(\lambda)\asymp\lambda^s\,\E[W^s\1\{W>T\}]\qquad(\lambda\downarrow0).
+\]
+\end{theorem}
+
+Such $T$ exists by asymptotic inversion of a regularly varying function of positive index. The condition $\E W^s<\infty$ is automatic for $b>s$, so it restricts only the case $b=s$. In all cases covered by Theorem~\ref{thm:main}, $\lambda_c=0$, and continuity of $\theta$ at $0$ needs no part of Theorem~\ref{thm:main}, since $\theta(\lambda)\le\Pb(\deg0\ge1)\le C\lambda^s(\E W^s)^2$, with $C$ the constant of Lemma~\ref{lem:K}. What the theorem adds is that $\theta(\lambda)=o(\lambda^s)$, because $\E[W^s\1\{W>T\}]\to0$, and the exact order.
+
+\begin{corollary}\label{cor:exponents}
+If $1<\gamma=b/s<2$, then $\theta(\lambda)\asymp T^{-s}$, so $\log\theta(\lambda)/\log\lambda\to s/(2-\gamma)$; for a pure Pareto tail $\bar F(t)=t^{-b}$, $t\ge1$, $\theta(\lambda)\asymp\lambda^{s/(2-\gamma)}$. If $\gamma=1$ and $\E W^s<\infty$ (a pure Pareto tail with $b=s$ is excluded, but $\bar F(t)=t^{-s}(\log t)^{-2}$ for large $t$ is admissible), then $\log\theta(\lambda)/\log\lambda\to s$, with a slowly varying correction given by the tail moment.
+\end{corollary}
+
+\begin{proposition}\label{prop:continuity}
+Under the hypotheses of Theorem~\ref{thm:main}, or more generally whenever $\E W^s<\infty$, $\theta$ is right-continuous on $[0,\infty)$ and continuous on $(\lambda_c,\infty)$.
+\end{proposition}
+
+For $\alpha\in(d,2d)$ and pure Pareto weights $\Pb(W>w)=w^{-b}$, $w\ge1$, with $\gamma>1$, Deprez, Hazra and W\"uthrich proved that $\theta$ is continuous on $(0,\infty)$, including at $\lambda_c$ when $\lambda_c>0$~\cite[Theorem~5 and Corollary~4]{DHW15}. The left-continuity part of the proof of Proposition~\ref{prop:continuity} below is the argument of van den Berg and Keane~\cite{vdBK84}, adapted to this model as in the proof of~\cite[Theorem~5]{DHW15}. For $1<\gamma<2$ the exponent $s/(2-\gamma)$ is the rank-one exponent in every dimension: with $p=\lambda^s$ it is the exponent $1/(2-\gamma)$ of the giant component, of order $np^{1/(2-\gamma)}$, of the configuration model with degree exponent $\gamma+1\in(2,3)$ in the barely supercritical regime~\cite{DvdHvL21}. The comparison constants in Theorem~\ref{thm:main} leave the limiting amplitude open; it is natural to conjecture that $\theta(\lambda)/(\lambda^s\E[W^s\1\{W>T\}])$ converges.
+
+\section{Preliminaries}
+
+\begin{lemma}\label{lem:K}
+Let $K(u)=\sum_{x\ne0}\big(1-e^{-u/|x|^\alpha}\big)$. There are $c,C>0$ with $K(u)\le Cu^s$ for all $u\ge0$ and $K(u)\ge cu^s$ for $u\ge1$.
+\end{lemma}
+
+\begin{proof}
+Bound the summand by $1$ for $|x|\le u^{1/\alpha}$ and by $u|x|^{-\alpha}$ otherwise; for $u\le1$ the sum is $O(u)$. For the lower bound count the points with $|x|\le u^{1/\alpha}$.
+\end{proof}
+
+Given $W_0=w>0$, the edges at the origin are independent after averaging over the other weights, with expected number $\E K(\lambda wW)\le C\lambda^sw^s\E W^s$. If $\E W^s=\infty$, Lemma~\ref{lem:K} shows that the probabilities of these edges are not summable, so the origin has infinitely many neighbours almost surely by the Borel--Cantelli lemma, and $\theta(\lambda)=\Pb(W>0)$ for every $\lambda>0$. This is a slight extension, with the same proof, of the infinite-degree statement in~\cite[Theorem~2.1]{DvdHH13}. We use Potter's bounds, the direct half of Karamata's theorem and asymptotic inversion for regularly varying functions~\cite[Theorems~1.5.6, 1.5.11 and~1.5.12, and Proposition~1.5.10]{BGT87}.
+
+\section{The upper bound}
+
+Fix $a\in(0,1)$ small and $H=aT$; call a vertex \emph{heavy} if its weight exceeds $H$ and \emph{light} otherwise, and let $C$ be the constant of Lemma~\ref{lem:K}. For a simple path $x_0=0,x_1,\dots,x_m$ the weights $W_{x_0},\dots,W_{x_m}$ are i.i.d., and conditionally on them the edges $\{x_{i-1},x_i\}$ are open independently with probabilities $1-\exp(-\lambda W_{x_{i-1}}W_{x_i}/|x_i-x_{i-1}|^\alpha)$. So the probability that the path is open, with a light origin and light inner vertices and a heavy endpoint, depends only on the displacements $y_i=x_i-x_{i-1}$. We sum it over all sequences of non-zero displacements, which drops distinctness and only increases the sum. By Tonelli's theorem the sum over each $y_i$ may be taken inside the expectation, where it equals $K(\lambda W_{x_{i-1}}W_{x_i})\le C\lambda^s(W_{x_{i-1}}W_{x_i})^s$. The expectation of the product of these bounds factorises, so the sum is at most $C^m\lambda^{sm}\E[W^s\1\{W\le H\}]\,\E[W^{2s}\1\{W\le H\}]^{m-1}\E[W^s\1\{W>H\}]$. Hence the expected number of simple paths of length $m$ from a light origin that end at their first heavy vertex is at most
+\[
+ C\lambda^s\,\E W^s\,\E[W^s\1\{W>H\}]\,q^{m-1},\qquad q=C\lambda^s\,\E[W^{2s}\1\{W\le H\}] .
+\]
+By Karamata's theorem $\E[W^{2s}\1\{W\le H\}]\sim bH^{2s}\bar F(H)/(2s-b)$, and $\lambda^sH^{2s}\bar F(H)\to a^{2s-b}$ by regular variation and the definition of $T$, so $q\to Cba^{2s-b}/(2s-b)$. We fix $a$ with $Cba^{2s-b}/(2s-b)\le1/4$, so that $q\le1/2$ for small $\lambda$. This $a$ is very small when $b$ is close to $2s$, and the upper constant carries the factor $\bar F(aT)/\bar F(T)\sim a^{-b}$. The expected number of light paths of length $m$ has the same bound with the last moment replaced by $\E W^s$, and tends to zero as $m\to\infty$. The graph is locally finite almost surely, since $\E\deg(0)=\E K(\lambda WW')\le C\lambda^s(\E W^s)^2<\infty$ for independent copies $W,W'$. If the origin is light and its cluster is infinite, then either the cluster contains a heavy vertex, and the first heavy vertex on a simple path from the origin to it gives a path counted above, or all vertices of the cluster are light. In the second case K\H{o}nig's lemma gives light simple paths from the origin of every length, an event whose probability is at most the expected number of light paths of length $m$ for every $m$, hence zero. So
+\[
+ \theta(\lambda)\le\bar F(H)+2C\lambda^s\,\E W^s\,\E[W^s\1\{W>H\}] .
+\]
+By regular variation $\bar F(H)\asymp\bar F(T)$ and $\E[W^s\1\{W>H\}]\le\E[W^s\1\{W>T\}]+T^s\bar F(H)\le C'\E[W^s\1\{W>T\}]$. Finally $\bar F(T)\le T^{-s}\E W^s$ and $\lambda^s\E[W^s\1\{W>T\}]\ge\lambda^sT^s\bar F(T)\sim T^{-s}$, so $\bar F(H)$ is also bounded by a constant times $\lambda^s\E[W^s\1\{W>T\}]$.
+
+\section{The lower bound}
+
+\begin{lemma}\label{lem:route}
+Let $R=\lceil\bar F(T)^{-1/d}\rceil$, so that $\lambda T^2/R^\alpha\to1$. There is $\delta>0$ such that for all small $\lambda$, every $x\ne0$ and every $v>T$, conditionally on $W_x=v$, on $W_0$ and on the state of the edge $\{0,x\}$, there is an infinite open path from $x$ avoiding the origin with probability at least $\delta$.
+\end{lemma}
+
+\begin{proof}
+Pick $i$ with $x_i\ne0$ and let $e=\operatorname{sign}(x_i)e_i$. For $j\ge0$ let $Q_j$ be the cube of side $\lfloor2^jR/4\rfloor$ centred on the ray $\{x+te:t>0\}$ whose face nearest to $x$ lies in the hyperplane $\{y:e\cdot(y-x)=\lfloor2^jR\rfloor\}$. Every $y\in Q_j$ has $|y_i|\ge|x_i|+\lfloor2^jR\rfloor>|x_i|\ge1$, so the boxes avoid both $0$ and $x$; the far face of $Q_j$ lies at $e$-distance at most $1.25\cdot2^jR<2^{j+1}R$ from $x$ ($R$ is an integer), and the latter is the $e$-distance of the near face of $Q_{j+1}$, so the boxes are disjoint. They contain at least $c(2^jR)^d$ vertices, and points of consecutive boxes are within $C2^jR$ of each other. Choose $\kappa>\alpha/2$ and $\eta>0$ with $\kappa(b+\eta)<d$, which is possible since $b<2d/\alpha$. In $Q_j$ look for a vertex of weight above $T2^{\kappa j}$. By Potter's bound in the form $\bar F(T2^{\kappa j})\ge A^{-1}2^{-\kappa(b+\eta)j}\bar F(T)$, valid for $T\ge T_0$ and all $j\ge0$, each site succeeds with probability at least $c2^{-\kappa(b+\eta)j}\bar F(T)$; with $|Q_j|\ge c(2^jR)^d$ and $R^d\bar F(T)\ge1$, $Q_j$ fails with probability at most $\exp(-c2^{j(d-\kappa(b+\eta))})$. Given success in all boxes, select one such vertex in each by a fixed rule; the edge between the selections in $Q_j$ and $Q_{j+1}$ is closed with probability at most $\exp(-c'2^{j(2\kappa-\alpha)})$, and the edge from $x$ to the selection in $Q_0$ is open with probability bounded below. Both failure series are summable, and every factor of the product of success probabilities is at least $1-e^{-\min(c,c',c_0)}>0$, where $1-e^{-c_0}$ is the lower bound for the edge from $x$ to $Q_0$. None of $c,c',c_0$ depends on $\lambda$: $c$ by Potter's bound and $R^d\bar F(T)\ge1$, and $c',c_0$ because $\lambda T^2/R^\alpha\ge1/2$ for small $\lambda$. The boxes are independent and the edges are conditionally independent given the weights, so the product is bounded below by some $\delta>0$. The lower bound for the edge from $x$ to $Q_0$ is increasing in $W_x$, so it holds for every $W_x=v>T$; the rest of the event depends only on the weights in the boxes and on edges not incident to the origin, which given $W_x$ are independent of $W_0$ and of the edge $\{0,x\}$. So the bound holds under the stated conditioning.
+\end{proof}
+
+Restrict the root weight to a compact interval $I\subset(0,\infty)$ of positive probability, which exists because $\bar F(t)>0$ for every $t$, and let $N$ be the number of neighbours of the origin with weight above $T$, with $M=\E[N\mid W_0=w]$. Summing over displacements, $M$ is comparable to $\lambda^s\E[W^s\1\{W>T\}]$ uniformly in $w\in I$ (one checks that $\lambda T\to\infty$: for $b>s$ from the positive power, and for $b=s$ because $T^s\bar F(T)\to0$ by the finite moment); in particular $M\to0$. Let $Z$ be the number of these neighbours that admit the route of Lemma~\ref{lem:route}. If $Z>0$, the origin is joined to a neighbour $x$ that has an infinite open path avoiding the origin, so the origin percolates. By Lemma~\ref{lem:route}, $\E[Z\mid w]\ge\delta M$. Moreover $Z\le N$, and given $W_0=w$ the indicators $\1\{0\sim x,\,W_x>T\}$ counted by $N$ are functions of the independent pairs formed by $W_x$ and the variable deciding the edge $\{0,x\}$, so $\E[Z^2\mid w]\le\E[N^2\mid w]\le M+M^2$. By the Cauchy--Schwarz inequality $\Pb(Z>0\mid w)\ge\delta^2M/(1+M)$, and integrating over $w\in I$ gives the lower bound of Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:exponents}]
+For $b>s$, $\E[W^s\1\{W>T\}]\sim bT^s\bar F(T)/(b-s)$, and $\lambda^sT^s\bar F(T)\sim T^{-s}$, so $\theta\asymp T^{-s}$. Since $T^{2s}\bar F(T)$ is regularly varying of index $2s-b>0$ and equals $\lambda^{-s}(1+o(1))$, $T$ is regularly varying in $1/\lambda$ of index $s/(2s-b)=1/(2-\gamma)$, so $T^{-s}=\lambda^{s/(2-\gamma)+o(1)}$; for a pure Pareto tail $T\asymp\lambda^{-1/(2-\gamma)}$. For $b=s$ with finite moment the tail moment is slowly varying in $T$.
+\end{proof}
+
+\section{Continuity}
+
+\begin{proof}[Proof of Proposition~\ref{prop:continuity}]
+Couple all intensities by attaching to each pair $\{x,y\}$ an independent standard exponential variable $E_{xy}$ and declaring the edge open at $\lambda$ if $E_{xy}\le\lambda W_xW_y/|x-y|^\alpha$; for a fixed finite path, the set of intensities at which it is open is then a closed half-line. If $\lambda_j\downarrow\lambda$ and the origin percolates for every $\lambda_j$, then since the graph at $\lambda_1$ is locally finite, it has finitely many paths of each length from the origin, and intersecting these decreasing finite families shows that the origin has paths of every length at $\lambda$; this gives right continuity. For left continuity at $\lambda>\lambda_c$ take $\lambda_c<\lambda'<\lambda$. The infinite cluster at $\lambda'$ exists almost surely, by ergodicity, and lies in the infinite cluster at $\lambda$, which is unique (see below). Every vertex of the infinite cluster at $\lambda$ is joined to the infinite cluster at $\lambda'$ by a finite path at $\lambda$, all of whose edges open strictly before $\lambda$ almost surely. So that vertex percolates at some smaller intensity, and monotone convergence gives left continuity.
+
+Uniqueness follows from the theorem of Gandolfi, Keane and Newman~\cite{GKN92}, which applies to any translation-invariant law of the edge configuration on $\Z^d$ with positive finite energy: for every pair $e=\{x,y\}$, the conditional probability that $e$ is open, given the states of all other pairs, is almost surely positive. Translation invariance is clear, and we may assume $\Pb(W>0)>0$. Write $p_{uv}=1-\exp(-\lambda W_uW_v/|u-v|^\alpha)$. Since $E_{xy}$ is independent of everything else, $\Pb(A\cap\{e\text{ open}\})=\E[\1_Ap_{xy}]$ for every event $A$ determined by the other pairs, so it suffices to show $\Pb(A\cap\{W_x>0,W_y>0\})>0$ whenever $\Pb(A)>0$. On $A\cap\{W_x=0\}$ all pairs at $x$ other than $e$ are closed, so $A\cap\{W_x=0\}=A'\cap\{W_x=0\}$, where $A'$ is the event that $A$ occurs once these pairs are declared closed; $A'$ depends only on the weights other than $W_x$ and on the variables of pairs not containing $x$. Given all weights, the pairs at $x$ other than $e$ are all closed with probability $\prod_{z\ne x,y}(1-p_{xz})$, which is almost surely positive because $\E[\sum_{z}p_{xz}\mid W_x=w]=\E K(\lambda wW)\le C\lambda^sw^s\E W^s<\infty$ by Lemma~\ref{lem:K}. Hence if $\Pb(A\cap\{W_x=0\})>0$, then $\Pb(A')>0$ and
+\[
+ \Pb(A\cap\{W_x>0\})\ge\E\Big[\1_{A'}\1\{W_x>0\}\prod_{z\ne x,y}(1-p_{xz})\Big]>0 .
+\]
+The same step at $y$, applied to $A\cap\{W_x>0\}$, gives $\Pb(A\cap\{W_x>0,W_y>0\})>0$. If $\Pb(W=0)=0$, all of this reduces to $p_{xy}>0$ almost surely.
+\end{proof}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+No data or code were used.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:main}, its corollary and Proposition~\ref{prop:continuity} were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The model and the threshold results are due to Deijfen, van der Hofstad and Hooghiemstra~\cite{DvdHH13}, continuity for Pareto weights with $\alpha\in(d,2d)$ to Deprez, Hazra and W\"uthrich~\cite{DHW15}, the left-continuity argument to van den Berg and Keane~\cite{vdBK84}, and the uniqueness theorem to Gandolfi, Keane and Newman~\cite{GKN92}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{vdBK84}
+J.~van den Berg and M.~Keane,
+\emph{On the continuity of the percolation probability function},
+in: Conference in Modern Analysis and Probability, Contemp.\ Math.\ \textbf{26}, Amer.\ Math.\ Soc., Providence, RI, 1984, 61--65. \url{https://doi.org/10.1090/conm/026/737388}
+
+\bibitem{BGT87}
+N.~H.~Bingham, C.~M.~Goldie and J.~L.~Teugels,
+\emph{Regular Variation},
+Cambridge University Press, 1987. \url{https://doi.org/10.1017/CBO9780511721434}
+
+\bibitem{DvdHH13}
+M.~Deijfen, R.~van der Hofstad and G.~Hooghiemstra,
+\emph{Scale-free percolation},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{49} (2013), 817--838. \url{https://doi.org/10.1214/12-AIHP480}
+
+\bibitem{DHW15}
+P.~Deprez, R.~S.~Hazra and M.~V.~W\"uthrich,
+\emph{Inhomogeneous long-range percolation for real-life network modeling},
+Risks \textbf{3} (2015), 1--23. \url{https://doi.org/10.3390/risks3010001}
+
+\bibitem{DvdHvL21}
+S.~Dhara, R.~van der Hofstad and J.~S.~H.~van Leeuwaarden,
+\emph{Critical percolation on scale-free random graphs: new universality class for the configuration model},
+Comm.\ Math.\ Phys.\ \textbf{382} (2021), 123--171. \url{https://doi.org/10.1007/s00220-021-03957-8}
+
+\bibitem{GKN92}
+A.~Gandolfi, M.~S.~Keane and C.~M.~Newman,
+\emph{Uniqueness of the infinite component in a random graph with applications to percolation and spin glasses},
+Probab.\ Theory Related Fields \textbf{92} (1992), 511--527. \url{https://doi.org/10.1007/BF01274266}
+
+\bibitem{GLM21}
+P.~Gracar, L.~L\"uchtrath and P.~M\"orters,
+\emph{Percolation phase transition in weight-dependent random connection models},
+Adv.\ Appl.\ Probab.\ \textbf{53} (2021), 1090--1114. \url{https://doi.org/10.1017/apr.2021.13}
+
+\bibitem{GLMo25}
+P.~Gracar, L.~L\"uchtrath and C.~M\"onch,
+\emph{Finiteness of the percolation threshold for inhomogeneous long-range models in one dimension},
+Electron.\ J.\ Probab.\ \textbf{30} (2025), 1--29. \url{https://doi.org/10.1214/25-EJP1399}
+
+\bibitem{HvdH17}
+M.~Heydenreich and R.~van der Hofstad,
+\emph{Progress in High-Dimensional Percolation and Random Graphs},
+CRM Short Courses, Springer, 2017. \url{https://doi.org/10.1007/978-3-319-62473-0}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
