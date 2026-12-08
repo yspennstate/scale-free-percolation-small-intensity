@@ -116,6 +116,13 @@ Uniqueness follows from the theorem of Gandolfi, Keane and Newman~\cite{GKN92}, 
 The same step at $y$, applied to $A\cap\{W_x>0\}$, gives $\Pb(A\cap\{W_x>0,W_y>0\})>0$. If $\Pb(W=0)=0$, all of this reduces to $p_{xy}>0$ almost surely.
 \end{proof}
 
+\section*{Open problems}
+\begin{enumerate}
+\item Does $\theta(\lambda)/(\lambda^s\,\E[W^s\1\{W>T\}])$ converge as $\lambda\downarrow0$, and to what? The upper bound splits vertices at the level $H=aT$ with $a$ fixed and small, at the cost of the factor $\bar F(aT)/\bar F(T)\sim a^{-b}$. The lower bound uses routes with a fixed success probability $\delta$, a root weight restricted to a compact interval and a second-moment bound, so neither constant tends to one.
+\item For weight laws with $\gamma>2$, so that $\lambda_c>0$, is $\theta(\lambda_c)=0$? Since $\theta$ is right-continuous and vanishes below $\lambda_c$, this is the same as left-continuity at $\lambda_c$. It is known for pure Pareto weights with $\alpha\in(d,2d)$~\cite[Theorem~5 and Corollary~4]{DHW15}. The van den Berg--Keane argument behind Proposition~\ref{prop:continuity} needs an infinite cluster at some intensity below the one considered, and there is none below $\lambda_c$; the question is part of~\cite[Open Problem~16.8]{HvdH17}.
+\item When $\gamma>2$ and $0<\lambda_c<\infty$, what is the critical exponent of $\theta(\lambda)$ as $\lambda\downarrow\lambda_c$~\cite[Open Problem~16.8]{HvdH17}? The proof above uses $b<2s$ twice: in Karamata's bound for $\E[W^{2s}\1\{W\le H\}]$ and in the choice of $\kappa>\alpha/2$ with $\kappa b<d$ in Lemma~\ref{lem:route}. For $\gamma>2$ the cluster is no longer carried by rare vertices of weight about $T$. At $\gamma=2$, even positivity of $\lambda_c$ on the lattice is open.
+\end{enumerate}
+
 \section*{Acknowledgments and funding}
 
 The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
